@@ -1,4 +1,4 @@
-# 📊 DataPilot AI
+# DataPilot AI
 
 ### Assistente inteligente para análise de dados com Inteligência Artificial
 
@@ -6,17 +6,17 @@ O **DataPilot AI** é um projeto em desenvolvimento que busca transformar planil
 
 A proposta é permitir que usuários enviem arquivos CSV ou Excel e façam perguntas em linguagem natural sobre seus dados. Por meio de ferramentas de análise, processamento de dados e agentes de Inteligência Artificial, o sistema deverá interpretar solicitações, executar análises e apresentar resultados de maneira clara e visual.
 
-> 🚧 **Status:** MVP em desenvolvimento — módulo inicial de análise de dados implementado.
+> **Status:** MVP em desenvolvimento — módulo inicial de análise de dados implementado.
 
 ---
 
-## 🎯 Objetivo
+## Objetivo
 
 Facilitar a análise de dados de vendas e operações, permitindo que usuários obtenham informações estratégicas sem precisar construir manualmente fórmulas complexas, consultas ou tabelas dinâmicas.
 
 O projeto também tem como objetivo explorar a integração entre agentes de IA, processamento de dados e automação de tarefas, tornando a análise de informações mais acessível e intuitiva.
 
-## 🚀 Funcionalidades
+## Funcionalidades
 
 ### Implementado
 - [x] Estrutura inicial do projeto.
@@ -49,7 +49,7 @@ O projeto também tem como objetivo explorar a integração entre agentes de IA,
 - [ ] Exportação dos resultados das análises.
 - [ ] Expansão do suporte a diferentes formatos de arquivos e fontes de dados.
 
-## 🛠️ Tecnologias
+## Tecnologias
 
 | Tecnologia | Aplicação |
 |---|---|
@@ -60,7 +60,7 @@ O projeto também tem como objetivo explorar a integração entre agentes de IA,
 | Git e GitHub | Versionamento e documentação |
 | Gemini API | Integração com modelos de IA (planejada) |
 
-## 📂 Estrutura do projeto
+## Estrutura do projeto
 
 ```text
 datapilot-ai/
@@ -79,7 +79,7 @@ datapilot-ai/
 └── .gitignore
 ```
 
-## ⚙️ Como executar localmente
+## Como executar localmente
 
 ### 1. Pré-requisitos
 
@@ -137,7 +137,7 @@ A aplicação será disponibilizada localmente pelo Streamlit, normalmente em:
 
 `http://localhost:8501`
 
-## 🗺️ Próximas etapas
+## Próximas etapas
 
 O desenvolvimento será realizado de maneira incremental, priorizando a construção de um MVP funcional e a evolução gradual de suas capacidades.
 
@@ -150,7 +150,7 @@ As próximas etapas incluem:
 5. Desenvolver um agente capaz de interpretar solicitações e utilizar ferramentas de análise por meio de Tool Calling.
 6. Implementar consultas em linguagem natural e geração de relatórios.
 
-## 👨‍💻 Autor
+## Autor
 
 **Caio Guilherme Araújo Sousa**
 
