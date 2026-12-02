@@ -1,3 +1,4 @@
-pandas
-streamlit
-plotly
+pandas>=3.1,<4
+streamlit>=1.67,<2
+plotly>=7.1,<8
+openpyxl>=3.1,<4

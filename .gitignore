@@ -4,3 +4,7 @@ __pycache__/
 .agents/
 .claude/
 *.pyc
+.pytest_cache/
+.streamlit/secrets.toml
+*.egg-info/
+.vscode/

@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+from src.loader import carregar_csv, preparar_numericos
 
 from src.data_processor import (
     calcular_faturamento,
@@ -30,7 +31,7 @@ arquivo = st.file_uploader(
 
 if arquivo is not None:
     try:
-        df = pd.read_csv(arquivo)
+        df = preparar_numericos(carregar_csv(arquivo))
 
         colunas_necessarias = [
             "Produto",
