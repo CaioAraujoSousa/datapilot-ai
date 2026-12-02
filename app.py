@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 from src.loader import carregar_csv, preparar_numericos
+from src.validator import colunas_ausentes, limpar_dados
 
 from src.data_processor import (
     calcular_faturamento,
@@ -33,17 +34,19 @@ if arquivo is not None:
     try:
         df = preparar_numericos(carregar_csv(arquivo))
 
-        colunas_necessarias = [
-            "Produto",
-            "Vendedor",
-            "Quantidade",
-            "Valor_Total"
-        ]
+        ausentes = colunas_ausentes(df)
 
-        if not all(coluna in df.columns for coluna in colunas_necessarias):
-            st.error("A planilha não possui todas as colunas necessárias.")
+        if ausentes:
+            st.error(f"A planilha não possui as colunas obrigatórias: {', '.join(ausentes)}.")
         else:
+            df, relatorio = limpar_dados(df)
             st.success("Planilha carregada com sucesso!")
+
+            avisos = relatorio.avisos()
+            if avisos:
+                with st.expander(f"⚠️ Avisos sobre a qualidade dos dados ({len(avisos)})"):
+                    for aviso in avisos:
+                        st.write(f"- {aviso}")
 
             # 1. PROCESSAMENTO DE DADOS (Cálculos) 
 

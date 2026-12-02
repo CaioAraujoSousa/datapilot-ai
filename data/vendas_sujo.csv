@@ -1,0 +1,6 @@
+Produto;Categoria;Vendedor;Quantidade;Valor_Unitario;Valor_Total
+Mouse;Acessórios;Ana;5;120,00;
+Teclado;Acessórios;;3;350,00;1.050,00
+;;;;;
+Monitor;Eletrônicos;Bruno;1;1.800,00;1.900,00
+Cadeira;Móveis;Carlos;;;
