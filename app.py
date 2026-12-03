@@ -6,12 +6,14 @@ from src.validator import colunas_ausentes, limpar_dados
 
 from src.data_processor import (
     calcular_faturamento,
-    produto_mais_vendido,
-    vendedor_destaque,
     calcular_quantidade_total,
     faturamento_por_categoria,
+    faturamento_por_produto,
+    faturamento_por_vendedor,
     percentual_por_categoria,
     produto_maior_faturamento,
+    produto_mais_vendido,
+    vendedor_destaque,
 )
 
 st.set_page_config(
@@ -52,9 +54,9 @@ if arquivo is not None:
 
             quantidade_total = calcular_quantidade_total(df)
             faturamento = calcular_faturamento(df)
-            produto, quantidade = produto_mais_vendido(df)
-            vendedor, valor = vendedor_destaque(df)
-            produto_faturamento, valor_produto = produto_maior_faturamento(df)
+            mais_vendido = produto_mais_vendido(df)
+            melhor_vendedor = vendedor_destaque(df)
+            maior_faturamento = produto_maior_faturamento(df)
             
             resultado_categoria = faturamento_por_categoria(df)
             percentuais_categoria = percentual_por_categoria(df)
@@ -79,11 +81,10 @@ if arquivo is not None:
             # 5 e 6. Indicadores de vendas (Quatro cards)
             st.subheader("Indicadores de vendas")
             col1, col2, col3, col4 = st.columns(4)
-
             col1.metric("Faturamento total", f"R$ {faturamento:,.2f}")
-            col2.metric("Produto mais vendido", produto, f"{quantidade} unidades")
-            col3.metric("Vendedor destaque", vendedor, f"R$ {valor:,.2f}")
-            col4.metric("Produto com maior faturamento", produto_faturamento, f"R$ {valor_produto:,.2f}")
+            col2.metric("Produto mais vendido", mais_vendido.rotulo, f"{mais_vendido.valor} unidades")
+            col3.metric("Vendedor destaque", melhor_vendedor.rotulo, f"R$ {melhor_vendedor.valor:,.2f}")
+            col4.metric("Produto com maior faturamento", maior_faturamento.rotulo, f"R$ {maior_faturamento.valor:,.2f}")
 
             st.divider()
 
@@ -115,8 +116,8 @@ if arquivo is not None:
             # 11 e 12. Análise visual das vendas (Gráficos de colunas)
             st.subheader("📊 Análise visual das vendas")
 
-            faturamento_produto = df.groupby("Produto", as_index=False)["Valor_Total"].sum()
-            faturamento_vendedor = df.groupby("Vendedor", as_index=False)["Valor_Total"].sum()
+            faturamento_produto = faturamento_por_produto(df)
+            faturamento_vendedor = faturamento_por_vendedor(df)
 
             col_grafico1, col_grafico2 = st.columns(2)
 
