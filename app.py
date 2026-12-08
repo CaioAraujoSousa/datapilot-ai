@@ -3,6 +3,7 @@ import os
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+from src.exporter import gerar_relatorio_markdown
 
 from src.agent import consultar_agente, gerar_insights_automaticos
 from src.data_processor import (
@@ -150,6 +151,25 @@ if arquivo is not None:
                         st.plotly_chart(fig, use_container_width=True, key=f"fig_inicial_{idx}")
 
             st.divider()
+
+            tem_conteudo_ia = bool(
+                st.session_state.get("insight_inicial") or st.session_state.get("mensagens_chat")
+            )
+            if tem_conteudo_ia:
+                conteudo_md = gerar_relatorio_markdown(
+                    nome_arquivo=nome_arquivo,
+                    perfil=perfil,
+                    insight_inicial=st.session_state.get("insight_inicial"),
+                    historico_chat=st.session_state.get("mensagens_chat"),
+                )
+                nome_base = nome_arquivo.rsplit(".", 1)[0]
+                st.download_button(
+                    label="📥 Baixar Relatório Completo (.md)",
+                    data=conteudo_md.encode("utf-8"),
+                    file_name=f"relatorio_{nome_base}.md",
+                    mime="text/markdown",
+                    use_container_width=True,
+                )
 
             # Histórico do Chat
             for idx_msg, msg in enumerate(st.session_state.get("mensagens_chat", [])):
