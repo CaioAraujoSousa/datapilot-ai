@@ -2,6 +2,8 @@
 
 ### Assistente inteligente para análise de dados com Inteligência Artificial
 
+> **Aplicação ao vivo:** [Acesse o DataPilot AI no Streamlit Cloud](https://datapilot-ai-caio.streamlit.app/)
+
 O **DataPilot AI** é uma aplicação desenvolvida para transformar planilhas e arquivos de dados em insights estratégicos e visualizações interativas de forma acessível.
 
 A plataforma permite enviar arquivos **CSV** ou **Excel (`.xlsx` / `.xlsm`)**, realiza diagnóstico automático da estrutura e qualidade das colunas e disponibiliza um agente de Inteligência Artificial capaz de responder perguntas em linguagem natural, executar cálculos exatos via *Tool Calling* e gerar gráficos dinâmicos.
@@ -33,11 +35,11 @@ O projeto explora na prática a arquitetura de **agentes de IA orientados a ferr
 - [x] Agente inteligente com **Automatic Function Calling** conectado a ferramentas analíticas (estatísticas descritivas, agrupamentos, filtros, análise temporal e geração de gráficos).
 - [x] Geração automática de Diagnóstico Executivo e chat conversacional em linguagem natural.
 - [x] Suíte de testes automatizados com `pytest`.
+- [x] Exportação de relatórios executivos e gráficos (`.md` / `.pdf`).
+- [x] Testes unitários com *mocks* para o módulo do agente (`tests/test_agent.py`).
 
 ### Planejado (Próximas Evoluções)
 
-- [ ] Exportação de relatórios executivos e gráficos (`.md` / `.pdf`).
-- [ ] Testes unitários com *mocks* para o módulo do agente (`tests/test_agent.py`).
 - [ ] Suporte a múltiplas planilhas simultâneas e cruzamento entre abas.
 - [ ] Histórico persistente de sessões de análise.
 
@@ -74,12 +76,15 @@ datapilot-ai/
 │   ├── data_processor.py   # Agregações e rankings de domínio
 │   ├── loader.py           # Ingestão inteligente de CSV e Excel (.xlsx/.xlsm)
 │   ├── profiler.py         # Inferência de tipos e diagnóstico estatístico
-│   └── validator.py        # Limpeza e auditoria de qualidade de dados
+│   |── validator.py        # Limpeza e auditoria de qualidade de dados
+|   └── exporter.py
 │
 ├── tests/
+|   ├── test_agent.py
 │   ├── test_analyzer.py
-│   ├── test_data_processor.py
+|   ├── test_data_processor.py
 │   ├── test_excel.py
+│   ├── test_exporter.py
 │   ├── test_loader.py
 │   ├── test_profiler.py
 │   └── test_validator.py

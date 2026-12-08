@@ -1,6 +1,6 @@
 import pandas as pd
 from src.agent import RespostaAgente
-from src.exporter import gerar_relatorio_markdown
+from src.exporter import gerar_relatorio_markdown, gerar_relatorio_pdf
 from src.profiler import perfilar
 
 
@@ -20,6 +20,15 @@ def test_gerar_relatorio_markdown_completo():
         insight_inicial=insight,
         historico_chat=historico,
     )
+
+    def test_gerar_relatorio_pdf_valido():
+        df = pd.DataFrame({"Categoria": ["A", "B"], "Valor": [100.0, 200.0]})
+        _, perfil = perfilar(df)
+        insight = RespostaAgente(texto="Resumo executivo **importante**.")
+
+        pdf_bytes = gerar_relatorio_pdf("teste.csv", perfil, insight_inicial=insight)
+        assert isinstance(pdf_bytes, bytes)
+        assert pdf_bytes.startswith(b"%PDF")
 
     assert "# 📊 Relatório Analítico — teste.csv" in relatorio
     assert "| `Categoria` |" in relatorio
