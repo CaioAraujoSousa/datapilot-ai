@@ -1,0 +1,11 @@
+Protocolo;Abertura;Setor;Prioridade;Horas_Resposta;Custo;Resolvido;Satisfacao;Observacao
+00101;02/11/2026;Financeiro;Alta;2,5;R$ 120,00;Sim;90%;Sistema fora do ar durante o fechamento
+00102;03/11/2026;RH;Baixa;8,0;R$ 35,00;Sim;80%;Dúvida sobre folha
+00103;03/11/2026;TI;Alta;1,0;R$ 450,00;Sim;95%;Servidor reiniciado
+00104;04/11/2026;Financeiro;Média;4,5;R$ 80,00;Não;N/D;Aguardando fornecedor
+00105;05/11/2026;TI;Baixa;12,0;R$ 1.200,00;Sim;70%;Troca de equipamento
+00106;05/11/2026;Vendas;Alta;0,5;R$ 60,00;Sim;100%;Acesso liberado
+00107;06/11/2026;RH;Média;6,0;R$ 40,00;Sim;85%;Atualização cadastral
+00108;09/11/2026;TI;Alta;3,0;R$ 300,00;Não;N/D;Investigação em andamento
+00109;09/11/2026;Vendas;Baixa;24,0;R$ 25,00;Sim;60%;Pedido de relatório
+00110;10/11/2026;Financeiro;Média;5,5;R$ 150,00;Sim;88%;Ajuste de permissões
